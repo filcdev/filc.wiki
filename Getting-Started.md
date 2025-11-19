@@ -1,5 +1,3 @@
-# Getting Started
-
 This wiki page will guide you through setting up and running the Chronos project locally.
 
 ## Development Environment
