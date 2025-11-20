@@ -6,6 +6,12 @@ This project is fully configured to run inside a Dev Container.
 
 First, ensure you have [Docker](https://www.docker.com/get-started/) installed on your machine. Both Docker Desktop and Docker Engine are supported.
 
+> [!TIP]
+> On Linux, make sure your user has permission to run Docker commands without `sudo`. You can achieve this by adding your user to the `docker` group:
+> ```bash
+> sudo usermod -aG docker $USER
+> ```
+
 Next, you have two choices, depending on your code editor:
 
 ### Using Visual Studio Code
@@ -28,7 +34,7 @@ Then, install the Dev Container CLI by running
 bun add -g @devcontainers/cli
 ```
 
-> [!TIP]
+> [!IMPORTANT]
 > You may need to restart your terminal or add bun's global binaries to your PATH. Bun should warn you about this after installation.
 
 
