@@ -55,25 +55,36 @@ devcontainer exec --workspace-folder . -- <command>
 
 ## Environment Variables
 
+> [!NOTE]
+> To get Entra values, register an application in your Azure AD tenant. More information can be found in the [Entra Setup](https://github.com/filcdev/chronos/wiki/Entra-Setup) page.
+
 Before running the application, create a `.env` file in the project root.
 Use the format shown below:
 
-```env
+```sh
+CHRONOS_LOG_LEVEL=debug
 CHRONOS_MODE=development
 CHRONOS_PORT=3000
-CHRONOS_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres
-CHRONOS_AUTH_SECRET=FILL_ME_IN
 CHRONOS_BASE_URL=http://localhost:3000
-CHRONOS_LOG_LEVEL=debug
-CHRONOS_ADMIN_EMAIL=your.email.here@petrik.hu c
+CHRONOS_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres
+# --------------------------------------------------
+# | You have to change every value below this line |
+# --------------------------------------------------
+CHRONOS_MQTT_BROKER_URL=mqtt://127.0.0.1:1883 # optional for now
+CHRONOS_AUTH_SECRET=FILL_ME_IN
+CHRONOS_ADMIN_EMAIL=your.email.here@petrik.hu
 CHRONOS_ENTRA_TENANT_ID=FILL_ME_IN
 CHRONOS_ENTRA_CLIENT_ID=FILL_ME_IN
 CHRONOS_ENTRA_CLIENT_SECRET=FILL_ME_IN
-CHRONOS_MQTT_BROKER_URL=mqtt://127.0.0.1:1883 # optional for now
 ```
 
-> [!WARNING]
-> Make sure to replace the placeholder values. For example, missing `CHRONOS_ADMIN_EMAIL` will prevent you from logging in as an admin user.
+#### Generate a random secret
+
+You can generate a random secret for `CHRONOS_AUTH_SECRET` using the following command:
+
+```bash
+openssl rand -base64 32 # change 32 to 48 for stronger secret
+```
 
 ## Running the Project
 
