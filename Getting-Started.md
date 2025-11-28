@@ -1,5 +1,3 @@
-## Preparing the development environment
-
 This project is fully configured to run inside a Dev Container.
 
 ### Local setup
@@ -78,7 +76,7 @@ CHRONOS_ENTRA_CLIENT_ID=FILL_ME_IN
 CHRONOS_ENTRA_CLIENT_SECRET=FILL_ME_IN
 ```
 
-#### Generate a random secret
+### Generate a random secret
 
 You can generate a random secret for `CHRONOS_AUTH_SECRET` using the following command:
 
