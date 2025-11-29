@@ -3,6 +3,21 @@ This page collects the most common day-to-day workflows in the Chronos stack.
 > [!TIP]
 > When unsure where something should live, mirror the structure of an existing feature (doorlock, timetable, feature-flags, etc.).
 
+## Adding a new component
+
+1. **Search basecn** if an existing component is available [here](https://basecn.dev/docs/get-started/introduction).
+
+```bash
+bunx shadcn@latest add @basecn/<component>
+```
+
+> [!NOTE]
+> If the component is not available on basecn, use the [shadcn/ui](https://ui.shadcn.com/docs/installation) version of it, but open an issue to track replacing it.
+>
+> **Why?**
+> 
+> shadcn/ui is built on Radix UI, which is in maintenance mode. Basecn built on Base UI by the MUI team with bug fixes, new components, and better accessibility.
+
 ## Adding a Frontend Page
 
 1. **Create the route file** under `src/frontend/routes`. Use `createFileRoute` so the TanStack plugin can discover it.
