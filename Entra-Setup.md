@@ -17,7 +17,7 @@ Follow **only the Register an Application section** of the guide at [Microsoft E
 
 After you've registered your application, you can find the **Client ID** and the **Directory (Tenant) ID** on the application overview page.
 
-#### Generate a Client Secret
+### Generate a Client Secret
 
 1. In your registered application, navigate to **Certificates & secrets** on the left sidebar.
 2. Under **Client secrets**, click on **New client secret**.

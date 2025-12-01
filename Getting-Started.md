@@ -6,6 +6,7 @@ First, ensure you have [Docker](https://www.docker.com/get-started/) installed o
 
 > [!TIP]
 > On Linux, make sure your user has permission to run Docker commands without `sudo`. You can achieve this by adding your user to the `docker` group:
+>
 > ```bash
 > sudo usermod -aG docker $USER
 > ```
@@ -35,7 +36,6 @@ bun add -g @devcontainers/cli
 > [!IMPORTANT]
 > You may need to restart your terminal or add bun's global binaries to your PATH. Bun should warn you about this after installation.
 
-
 Finally, navigate to the Chronos project folder in your terminal and run:
 
 ```bash
@@ -56,19 +56,17 @@ devcontainer exec --workspace-folder . -- <command>
 > [!NOTE]
 > To get Entra values, register an application in your Azure AD tenant. More information can be found in the [Entra Setup](https://github.com/filcdev/chronos/wiki/Entra-Setup) page.
 
-Before running the application, create a `.env` file in the project root.
+Before running the application, create a `.env` file in `apps/chronos`
 Use the format shown below:
 
 ```sh
+# apps/chronos.env
 CHRONOS_LOG_LEVEL=debug
-CHRONOS_MODE=development
-CHRONOS_PORT=3000
 CHRONOS_BASE_URL=http://localhost:3000
-CHRONOS_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres
+CHRONOS_DATABASE_URL=postgresql://postgres:postgres@db:5432/postgres
 # --------------------------------------------------
 # | You have to change every value below this line |
 # --------------------------------------------------
-CHRONOS_MQTT_BROKER_URL=mqtt://127.0.0.1:1883 # optional for now
 CHRONOS_AUTH_SECRET=FILL_ME_IN
 CHRONOS_ADMIN_EMAIL=your.email.here@petrik.hu
 CHRONOS_ENTRA_TENANT_ID=FILL_ME_IN
